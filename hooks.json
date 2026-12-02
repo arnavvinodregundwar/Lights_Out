@@ -1,0 +1,8 @@
+[
+  {"beforeInvocation": {"name": "input_guardrail",
+    "target": {"lambda": {"arn": "REPLACE_GUARD_LAMBDA_ARN", "timeoutSeconds": 10, "failureMode": "deny"}}}},
+  {"beforeToolCall": {"name": "tool_policy",
+    "target": {"lambda": {"arn": "REPLACE_POLICY_LAMBDA_ARN", "timeoutSeconds": 10, "failureMode": "deny"}}}},
+  {"afterToolCall": {"name": "audit_trail",
+    "target": {"sns": {"arn": "REPLACE_SNS_TOPIC_ARN"}}}}
+]

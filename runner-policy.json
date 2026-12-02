@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyDescribe",
+      "Effect": "Allow",
+      "Action": ["ec2:DescribeInstances"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "StopOnlySandboxManaged",
+      "Effect": "Allow",
+      "Action": ["ec2:StopInstances"],
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/env": "sandbox",
+          "aws:ResourceTag/lights-out": "managed"
+        }
+      }
+    },
+    {
+      "Sid": "NeverDestroyOrReconfigure",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:TerminateInstances",
+        "ec2:ModifyInstanceAttribute",
+        "ec2:CreateTags",
+        "ec2:DeleteTags",
+        "iam:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
